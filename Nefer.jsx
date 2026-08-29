@@ -405,7 +405,7 @@ function Hero({ onViewCollection }) {
 
 function MarkSection() {
   return (
-    <section style={{ padding: '120px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+    <section style={{ padding: '120px 24px 80px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
       <Reveal>
         <p style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.22em', color: T.gold, textTransform: 'uppercase', marginBottom: 8 }}>
           The Mark of Nefer
@@ -413,11 +413,6 @@ function MarkSection() {
       </Reveal>
       <Reveal delay={80}>
         <NeferMark />
-      </Reveal>
-      <Reveal delay={140}>
-        <p style={{ fontFamily: sans, fontSize: 14, color: T.inkMuted, marginTop: 8 }}>
-          Move your cursor across the mark to see the metal catch the light.
-        </p>
       </Reveal>
     </section>
   );
