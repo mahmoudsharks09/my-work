@@ -87,6 +87,7 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
 
   return (
     <nav
+      className="nef-topbar"
       style={{
         position: 'fixed',
         top: 0,
@@ -96,6 +97,7 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
+        gap: 12,
         padding: scrolled ? '16px 40px' : '26px 40px',
         background: scrolled ? 'rgba(243,233,220,0.86)' : 'transparent',
         backdropFilter: scrolled ? 'blur(10px)' : 'none',
@@ -106,6 +108,7 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
       <button
         type="button"
         onClick={onBackHome}
+        className="nef-topbar-brand"
         style={{
           fontFamily: serif,
           fontSize: 20,
@@ -116,6 +119,7 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
           border: 'none',
           padding: 0,
           cursor: 'pointer',
+          whiteSpace: 'nowrap',
         }}
       >
         NEFER
@@ -149,6 +153,7 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
         <button
           type="button"
           onClick={onOpenCart}
+          className="nef-cart-button"
           style={{
             fontFamily: mono,
             fontSize: 11,
@@ -161,6 +166,7 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
             padding: '10px 14px',
             cursor: 'pointer',
             position: 'relative',
+            whiteSpace: 'nowrap',
           }}
         >
           Cart {cartCount > 0 ? `(${cartCount})` : ''}
@@ -1198,13 +1204,19 @@ export default function App() {
         .nef-scrolldrop { animation: scrollDrop 1.8s ease-in-out infinite; }
 
         @media (max-width: 900px) {
-          .nef-navlinks { display: none; }
+          .nef-topbar { padding: 14px 18px !important; }
+          .nef-topbar-brand { font-size: 18px !important; letter-spacing: 0.08em !important; }
+          .nef-navlinks { display: none !important; }
+          .nef-cart-button { padding: 8px 10px !important; font-size: 9px !important; }
           .nef-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .nef-story-grid { grid-template-columns: 1fr !important; }
           .nef-spot-grid { grid-template-columns: 1fr !important; }
           .nef-footer-grid { grid-template-columns: 1fr 1fr !important; }
         }
         @media (max-width: 560px) {
+          .nef-topbar { padding: 12px 14px !important; }
+          .nef-topbar-brand { font-size: 16px !important; }
+          .nef-cart-button { padding: 7px 9px !important; }
           .nef-grid { grid-template-columns: 1fr !important; }
           .nef-grid > * { grid-column: span 1 !important; }
         }
