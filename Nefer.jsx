@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { CustomCursor } from './components/CustomCursor';
 import { Reveal } from './components/Reveal';
 import { NeferMark } from './components/NeferMark';
@@ -1382,6 +1383,7 @@ export default function App() {
         onCheckout={handleCheckout}
         subtotal={subtotal}
       />
+      <SpeedInsights />
     </div>
   );
 }
