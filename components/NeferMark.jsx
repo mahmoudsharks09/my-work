@@ -1,12 +1,12 @@
 import React from 'react';
-import brandLogo from '../WhatsApp Image 2026-08-29 at 19.52.44.jpeg';
+import brandLogo from '../logo-mark-cropped.jpg';
 
 export function NeferMark({ size = 190 }) {
   return (
     <div
       style={{
         width: size,
-        height: size * 1.35,
+        height: size * 1.55,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
