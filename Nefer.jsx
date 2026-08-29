@@ -130,6 +130,9 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
         onClick={onBackHome}
         className="nef-topbar-brand"
         style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
           fontFamily: serif,
           fontSize: 20,
           letterSpacing: '0.12em',
@@ -142,7 +145,10 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
           whiteSpace: 'nowrap',
         }}
       >
-        NEFER
+        <div style={{ width: 30, height: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <NeferMark size={28} />
+        </div>
+        <span>NEFER</span>
       </button>
 
       <div style={{ display: 'flex', gap: 34, alignItems: 'center' }} className="nef-navlinks">
