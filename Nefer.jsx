@@ -67,6 +67,7 @@ function MagButton({ children, primary, onClick, style = {}, type = 'button' }) 
 
 function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -83,6 +84,25 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
     borderBottom: '1px solid transparent',
     paddingBottom: 2,
     transition: 'border-color 200ms',
+  };
+
+  const menuItems = isDetailPage
+    ? [{ label: 'Back to collection', action: onBackHome }]
+    : [
+        { label: 'Collection', href: '#collection' },
+        { label: 'The Story', href: '#story' },
+        { label: 'Reserve', href: '#spotlight' },
+      ];
+
+  const handleMenuAction = (item) => {
+    setMenuOpen(false);
+    if (item.action) {
+      item.action();
+      return;
+    }
+    if (item.href) {
+      window.location.hash = item.href;
+    }
   };
 
   return (
@@ -124,32 +144,20 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
       >
         NEFER
       </button>
+
       <div style={{ display: 'flex', gap: 34, alignItems: 'center' }} className="nef-navlinks">
-        {isDetailPage ? (
+        {menuItems.map((item) => (
           <button
+            key={item.label}
             type="button"
-            onClick={onBackHome}
+            onClick={() => handleMenuAction(item)}
             style={{ ...linkStyle, background: 'transparent', border: 'none', paddingBottom: 2, cursor: 'pointer' }}
+            onMouseEnter={(event) => (event.currentTarget.style.borderColor = T.gold)}
+            onMouseLeave={(event) => (event.currentTarget.style.borderColor = 'transparent')}
           >
-            Back to collection
+            {item.label}
           </button>
-        ) : (
-          [
-            ['Collection', '#collection'],
-            ['The Story', '#story'],
-            ['Reserve', '#spotlight'],
-          ].map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              style={linkStyle}
-              onMouseEnter={(event) => (event.currentTarget.style.borderColor = T.gold)}
-              onMouseLeave={(event) => (event.currentTarget.style.borderColor = 'transparent')}
-            >
-              {label}
-            </a>
-          ))
-        )}
+        ))}
         <button
           type="button"
           onClick={onOpenCart}
@@ -171,6 +179,91 @@ function Nav({ cartCount, onOpenCart, onBackHome, isDetailPage }) {
         >
           Cart {cartCount > 0 ? `(${cartCount})` : ''}
         </button>
+      </div>
+
+      <div className="nef-mobile-menu-wrap" style={{ position: 'relative', display: 'none' }}>
+        <button
+          type="button"
+          aria-label="Open navigation menu"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="nef-mobile-menu-toggle"
+          style={{
+            fontFamily: mono,
+            fontSize: 10,
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            border: `1px solid ${T.hair}`,
+            background: 'rgba(255,255,255,0.2)',
+            color: T.ink,
+            borderRadius: 999,
+            padding: '9px 12px',
+            cursor: 'pointer',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          Menu
+        </button>
+
+        {menuOpen && (
+          <div
+            className="nef-mobile-menu"
+            style={{
+              position: 'absolute',
+              top: 'calc(100% + 10px)',
+              right: 0,
+              minWidth: 180,
+              background: T.canvas,
+              border: `1px solid ${T.hair}`,
+              borderRadius: 12,
+              boxShadow: '0 16px 30px rgba(43,27,20,0.08)',
+              overflow: 'hidden',
+            }}
+          >
+            {menuItems.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => handleMenuAction(item)}
+                style={{
+                  width: '100%',
+                  textAlign: 'left',
+                  padding: '12px 14px',
+                  border: 'none',
+                  borderBottom: `1px solid ${T.hairSoft}`,
+                  background: 'transparent',
+                  fontFamily: sans,
+                  fontSize: 14,
+                  color: T.ink,
+                  cursor: 'pointer',
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenCart();
+              }}
+              style={{
+                width: '100%',
+                textAlign: 'left',
+                padding: '12px 14px',
+                border: 'none',
+                background: 'transparent',
+                fontFamily: mono,
+                fontSize: 11,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: T.ink,
+                cursor: 'pointer',
+              }}
+            >
+              Cart {cartCount > 0 ? `(${cartCount})` : ''}
+            </button>
+          </div>
+        )}
       </div>
     </nav>
   );
@@ -1207,6 +1300,7 @@ export default function App() {
           .nef-topbar { padding: 14px 18px !important; }
           .nef-topbar-brand { font-size: 18px !important; letter-spacing: 0.08em !important; }
           .nef-navlinks { display: none !important; }
+          .nef-mobile-menu-wrap { display: block !important; }
           .nef-cart-button { padding: 8px 10px !important; font-size: 9px !important; }
           .nef-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .nef-story-grid { grid-template-columns: 1fr !important; }
@@ -1216,6 +1310,7 @@ export default function App() {
         @media (max-width: 560px) {
           .nef-topbar { padding: 12px 14px !important; }
           .nef-topbar-brand { font-size: 16px !important; }
+          .nef-mobile-menu-toggle { padding: 8px 10px !important; }
           .nef-cart-button { padding: 7px 9px !important; }
           .nef-grid { grid-template-columns: 1fr !important; }
           .nef-grid > * { grid-column: span 1 !important; }
