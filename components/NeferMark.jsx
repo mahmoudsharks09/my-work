@@ -1,5 +1,5 @@
 import React from 'react';
-import brandLogo from '../logo-mark-cropped.jpg';
+import brandLogo from '../logo-mark-transparent.png';
 
 export function NeferMark({ size = 190 }) {
   return (
